@@ -1,123 +1,90 @@
-# 🏋️ GymForge — Gym Owner App v2.0
+# 🏋️ GymForge — Multi-Tenant Gym Management SaaS
 
-A modern Flutter-based Gym Management System designed specifically for gym owners to manage members, staff, attendance, analytics, renewals, and overall business operations from a single dashboard.
+A modern **Flutter + Firebase** Gym Management System built for real gyms — featuring a **Gym Owner App**, a **Member App**, **QR-based check-ins**, **gamified fitness tracking**, **business analytics**, and **automated SaaS subscription locking**.
 
----
-
-## ✨ Features
-
-### 👨‍💼 Gym Owner Management
-
-* Secure Firebase Authentication
-* Gym Owner Registration
-* Auto-generated Gym IDs
-* Multi-gym ready architecture
-
-### 👥 Member Management
-
-* Add, edit, and manage members
-* Search by Name, Email, or Member ID
-* Active / Inactive status management
-* Membership renewal tracking
-* Attendance statistics
-* Streak and points system
-
-### 🏷️ Staff Management
-
-* Trainer management
-* Receptionist management
-* Manager management
-* Cleaner management
-* Shift assignment
-* Staff performance tracking
-
-### 📊 Business Analytics
-
-* Revenue tracking
-* Membership distribution analytics
-* Attendance heatmaps
-* Retention monitoring
-* Growth insights
-
-### 🏆 Leaderboard System
-
-* Top member rankings
-* Performance-based scoring
-* Visit tracking
-* Streak tracking
-* Real-time leaderboard updates
-
-### 📢 Communication
-
-* Gym announcements
-* Member achievement feed
-* Activity updates
-
-### 🔥 Firebase Integration
-
-* Firebase Authentication
-* Cloud Firestore
-* Real-time updates
-* Secure Firestore Rules
+> **Note on Repository:** This public repository showcases the architecture, UI/UX, and open-source prototype (`v1`). The production multi-tenant SaaS version (actively piloted with local gyms) is maintained in a private repository. All screenshots below use anonymized demo/test data.
 
 ---
 
-# 📁 Project Structure
+## 📱 App Preview
+
+### Gym Owner App
+| Home Dashboard | Members Management | Business Analytics | Leaderboard |
+| :---: | :---: | :---: | :---: |
+| ![Owner Home](docs/screenshots/owner_home.jpg) | ![Members](docs/screenshots/owner_members.jpg) | ![Analytics](docs/screenshots/owner_analytics.jpg) | ![Leaderboard](docs/screenshots/owner_leaderboard.jpg) |
+
+| Check-in QR Code | SaaS Subscription Lock |
+| :---: | :---: |
+| ![QR Code](docs/screenshots/owner_qr.jpg) | ![Service Expired](docs/screenshots/owner_service_expired.jpg) |
+
+### Member App
+| Activity Dashboard | Workout Library | Analytics (Steps & Water) | Member Profile |
+| :---: | :---: | :---: | :---: |
+| ![Member Home](docs/screenshots/member_home.jpg) | ![Workout Library](docs/screenshots/member_workouts.jpg) | ![Member Analysis](docs/screenshots/member_analysis.jpg) | ![Member Profile](docs/screenshots/member_profile.jpg) |
+
+| Attendance & Streaks | Membership Deactivated Lock |
+| :---: | :---: |
+| ![Attendance](docs/screenshots/member_attendance.jpg) | ![Deactivated](docs/screenshots/member_deactivated.jpg) |
+
+---
+
+## ✨ Key Features
+
+### 👨‍💼 Gym Owner App
+* **Multi-Gym Architecture:** Auto-generated Gym IDs (e.g., `gym_demo101`) with `gymId`-scoped Firestore data isolation.
+* **Member Management:** Add/edit members, search by Name, Email, or Member ID, filter by Active / Inactive, track renewals, auto-flag **EXPIRED** memberships, and export member data to **CSV**.
+* **Staff Management:** Manage Trainers, Managers, Receptionists, and Cleaners with shift assignments and active/inactive status.
+* **One-QR Check-In System:** Printable entrance QR code tied to each gym for instant member check-in logging.
+* **Business Analytics:** Revenue tracking (`This Month` vs `Last Month`), plan distribution, check-in trends, and retention monitoring.
+* **Announcements & Achievements:** Broadcast updates to all gym members directly from the home dashboard.
+* **Real-Time Leaderboard:** Top-3 animated podium ranked by **Points**, **Streak**, and **Attendance**, with customizable monthly prizes.
+* **SaaS Subscription Control:** Automatic `Service Expired` lock screen that locks gym access until renewal and unlocks automatically when restored.
+
+### 🏃 Member App
+* **Today’s Activity Rings:** Live tracking for **Steps**, **Water Intake (ml)**, and **Calories**, with daily score, **Level & XP progression**, and streak tracking.
+* **QR Gym Check-In:** One-tap scanner to log gym attendance and earn XP/points automatically.
+* **Workout & Exercise Library:** Browse categorized exercises across **Chest, Back, Legs, Shoulders, Biceps, Triceps, Core, and Cardio**.
+* **Personal Analytics:** Weekly summaries, daily step bar chart, water intake goal graph, and 7-day attendance strip.
+* **Membership Status & Profile:** Live Active / Days Left indicator, fee plan, join date, and next renewal date.
+* **Automatic Access Lock:** `Membership Deactivated` screen prompts members to renew fees and unlocks automatically once renewed by the owner.
+
+---
+
+## 🏗️ Tech Stack
+
+* **Frontend:** Flutter, Dart (Android & Web)
+* **Backend & Cloud:** Firebase Authentication, Cloud Firestore (Real-time Streams), Firestore Security Rules
+* **Analytics & Fonts:** Firebase Analytics, Google Fonts (`Raleway`, `Rajdhani`)
+
+---
+
+## 📁 Project Structure
 
 ```text
 gymforge/
 ├── lib/
 │   ├── main.dart
 │   ├── firebase_options.dart
-│
 │   ├── theme/
 │   │   └── app_theme.dart
-│
 │   ├── models/
 │   │   ├── member_model.dart
 │   │   └── staff_model.dart
-│
 │   ├── services/
 │   │   ├── auth_service.dart
 │   │   └── firestore_service.dart
-│
 │   └── screens/
 │       ├── auth/
 │       │   ├── login_screen.dart
 │       │   └── register_screen.dart
-│       │
-│       └── owner/
-│           ├── owner_shell.dart
-│           │
-│           ├── home/
-│           │   ├── home_tab.dart
-│           │   ├── business_analytics_screen.dart
-│           │   └── add_member_screen.dart
-│           │
-│           ├── members/
-│           │   ├── members_tab.dart
-│           │   └── member_detail_screen.dart
-│           │
-│           ├── staff/
-│           │   ├── staff_tab.dart
-│           │   ├── add_staff_screen.dart
-│           │   └── staff_detail_screen.dart
-│           │
-│           └── leaderboard/
-│               └── leaderboard_tab.dart
-│
+│       ├── owner/
+│       │   ├── owner_shell.dart
+│       │   ├── home/          # Dashboard, Analytics, Add Member, QR Code
+│       │   ├── members/       # Member List, Member Detail, Renewals
+│       │   ├── staff/         # Staff List, Add/Detail Staff
+│       │   └── leaderboard/   # Real-time Podium & Prize Editor
+│       └── member/            # Activity Rings, Workout Library, Analysis, Profile
 ├── android/
-│   ├── app/
-│   │   ├── google-services.json
-│   │   ├── build.gradle
-│   │   └── src/main/
-│   │       ├── AndroidManifest.xml
-│   │       └── kotlin/com/gymforge/app/MainActivity.kt
-│   │
-│   ├── build.gradle
-│   ├── settings.gradle
-│   └── gradle.properties
-│
 ├── firestore.rules
 ├── firestore.indexes.json
 └── pubspec.yaml
@@ -125,377 +92,56 @@ gymforge/
 
 ---
 
-# 🚀 Getting Started
-
-## Prerequisites
-
-Ensure the following are installed:
-
-* Flutter SDK 3.24+
-* Dart SDK 3.3+
-* Android Studio or VS Code
-* Flutter Extension
-* Firebase CLI
-* Java 17 (Temurin JDK Recommended)
-
-Verify installation:
-
-```bash
-flutter --version
-dart --version
-java --version
-```
-
----
-
-## 📦 Install Dependencies
-
-```bash
-flutter pub get
-```
-
----
-
-## 🔥 Firebase Configuration
-
-Place Firebase configuration file:
+## 🔥 Firestore Data Model
 
 ```text
-android/app/google-services.json
-```
-
-Generate Firebase options:
-
-```bash
-flutterfire configure
-```
-
-Deploy Firestore Rules:
-
-```bash
-firebase deploy --only firestore:rules
-```
-
-Deploy Firestore Indexes:
-
-```bash
-firebase deploy --only firestore:indexes
+users/{uid}              → name, email, phone, role, gymId
+gyms/{gymId}             → gymName, gymAddress, ownerUid, totalMembers, subscriptionEnd
+members/{memberId}       → name, email, phone, planType, joinDate, paymentCycleDate,
+                           isActive, totalAttendance, currentStreak, totalPoints, xp, lastVisit
+staff/{staffId}          → name, email, phone, role, shift, joinDate, isActive
+attendance/{dateKey}     → count
+checkin_logs/{logId}     → timestamp, memberId
+announcements/{annId}    → message, sentBy, timestamp
+achievements/{achId}     → message, memberName, timestamp
+payments/{payId}         → amount, memberId, paidAt, planType
 ```
 
 ---
 
-## ▶️ Run Application
+## 🚀 Getting Started
 
-### Android
+### Prerequisites
+* Flutter SDK 3.24+ / Dart SDK 3.3+
+* Java 17 (Temurin JDK recommended)
+* Firebase CLI & Android Studio / VS Code
 
+### Setup & Run
 ```bash
+# 1. Install dependencies
+flutter pub get
+
+# 2. Configure Firebase (add your own google-services.json — never commit real keys)
+flutterfire configure
+
+# 3. Deploy Firestore rules & indexes
+firebase deploy --only firestore:rules
+firebase deploy --only firestore:indexes
+
+# 4. Run app
 flutter run
 ```
 
-### Chrome (Web)
-
-```bash
-flutter run -d chrome
-```
-
-### Release Build
-
-Android APK:
-
-```bash
-flutter build apk --release
-```
-
-Android App Bundle:
-
-```bash
-flutter build appbundle --release
-```
-
-Web Build:
-
-```bash
-flutter build web
-```
+> **Security Note:** Always keep a separate Firebase project for development/testing vs. live gyms, and isolate every document read/write by `gymId` in `firestore.rules`.
 
 ---
 
-# 🔐 Authentication Flow
-
-## Gym Owner Registration
-
-1. Open Application
-2. Select **Create Account**
-3. Choose **Gym Owner**
-4. Enter:
-
-   * Full Name
-   * Email
-   * Password
-   * Phone Number
-   * Gym Name
-   * Gym Address
-5. Click **Create My Gym**
-6. Gym ID is automatically generated
-7. Login using registered credentials
-
-### Example Gym ID
-
-```text
-gym_a8f3x2k9
-```
+## 🛣️ Roadmap
+* **v2.1:** Automated WhatsApp/Push fee renewal reminders
+* **v2.2:** Custom workout & diet plans assigned by trainers
+* **v3.0:** Multi-branch management & AI churn/attendance predictions
 
 ---
 
-# 🏠 Home Dashboard
-
-The dashboard provides a complete business overview.
-
-### Widgets
-
-| Feature             | Description                 |
-| ------------------- | --------------------------- |
-| Active Members      | Total active members        |
-| Today's Check-ins   | Daily attendance            |
-| Business Analytics  | Revenue and growth insights |
-| Announcements       | Broadcast messages          |
-| Recent Achievements | Member milestones           |
-| Add Member          | Quick member registration   |
-| Pending Renewals    | Expiring memberships        |
-| Top Performers      | Best-performing members     |
-
----
-
-# 📊 Business Analytics
-
-### Revenue
-
-* Monthly revenue
-* Revenue comparison
-* Growth percentage
-
-### Members
-
-* Membership plan distribution
-* Monthly vs Quarterly vs Annual
-
-### Check-ins
-
-* Attendance heatmaps
-* Peak hour analysis
-
-### Retention
-
-* Inactive member tracking
-* Churn monitoring
-
----
-
-# 👥 Member Management
-
-### Features
-
-* Search members
-* Member profiles
-* Membership status
-* Attendance history
-* Points system
-* Streak tracking
-* Renewal reminders
-
-### Member Profile Includes
-
-* Member ID
-* Name
-* Email
-* Phone Number
-* Join Date
-* Membership Plan
-* Last Visit
-* Attendance Count
-* Points
-* Current Streak
-
----
-
-# 🏷️ Staff Management
-
-### Supported Roles
-
-* Trainer
-* Manager
-* Receptionist
-* Cleaner
-
-### Features
-
-* Staff Profiles
-* Shift Assignment
-* Active/Inactive Status
-* Future Staff Login Support
-
----
-
-# 🏆 Leaderboard
-
-### Ranking Criteria
-
-* Total Points
-* Visit Count
-* Current Streak
-
-### Features
-
-* Animated Top 3 Podium
-* Real-time Rankings
-* Firestore Streams
-* Dynamic Sorting
-
----
-
-# 🎨 Design System
-
-| Token      | Value     |
-| ---------- | --------- |
-| Background | `#080810` |
-| Card       | `#1A1A2E` |
-| Accent     | `#FF5722` |
-| Gold       | `#FFB800` |
-| Green      | `#00C896` |
-| Red        | `#FF3D5A` |
-| Blue       | `#4FC3F7` |
-
-### Typography
-
-**Primary Font**
-
-* Raleway
-
-**Secondary Font**
-
-* Rajdhani
-
----
-
-# 🔥 Firestore Database Structure
-
-```text
-users/{uid}
-├── name
-├── email
-├── phone
-├── role
-└── gymId
-
-gyms/{gymId}
-├── gymName
-├── gymAddress
-├── ownerUid
-└── totalMembers
-
-members/{memberId}
-├── name
-├── email
-├── phone
-├── memberId
-├── planType
-├── joinDate
-├── paymentCycleDate
-├── isActive
-├── totalAttendance
-├── currentStreak
-├── totalPoints
-└── lastVisit
-
-staff/{staffId}
-├── name
-├── email
-├── phone
-├── staffId
-├── role
-├── shift
-├── joinDate
-└── isActive
-
-attendance/{dateKey}
-└── count
-
-checkin_logs/{logId}
-├── timestamp
-└── memberId
-
-announcements/{annId}
-├── message
-├── sentBy
-└── timestamp
-
-achievements/{achId}
-├── message
-├── memberName
-└── timestamp
-
-payments/{payId}
-├── amount
-├── memberId
-├── paidAt
-└── planType
-```
-
----
-
-# ⚠️ Known Limitations
-
-* Revenue analytics require payment records.
-* Attendance heatmaps require check-in logs.
-* Achievement feeds require Cloud Functions or manual inserts.
-* Member Login Module is planned for a future release.
-* Staff Login Module is under development.
-
----
-
-# 🛣️ Roadmap
-
-### Version 2.1
-
-* QR Code Check-In
-* Member Self Login
-* Staff Login
-* Push Notifications
-
-### Version 2.2
-
-* Subscription Billing
-* Diet Tracking
-* Workout Plans
-* Trainer Assignments
-
-### Version 3.0
-
-* Multi-Branch Management
-* AI Business Insights
-* AI Attendance Predictions
-* Mobile + Web Admin Panel
-
----
-
-# 🛠️ Tech Stack
-
-* Flutter
-* Dart
-* Firebase Authentication
-* Cloud Firestore
-* Firebase Analytics
-* Firebase Hosting
-* Google Fonts
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-## ❤️ Built with Flutter
-
-**GymForge v2.0** helps gym owners manage their entire fitness business from a single modern platform.
+## 📄 License
+MIT License — built with Flutter & Firebase by [Sudarshan Gaikhe](https://github.com/Sudarshan-101).
